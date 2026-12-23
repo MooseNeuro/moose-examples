@@ -102,7 +102,7 @@ if __name__ == '__main__':
         demo.clamp_ckt.configure_pulses()
     else:
         demo.clamp_ckt.configure_pulses(baseLevel=0.0, firstDelay=10.0, firstLevel=SquidAxon.EREST_ACT, firstWidth=0.0, secondDelay=0.0, secondLevel=50.0+SquidAxon.EREST_ACT, secondWidth=20.0)
-    demo.schedule(clamp_mode)
+    demo.switch_clamp(clamp_mode)
     demo.run(50.0)
     demo.save_data()
 

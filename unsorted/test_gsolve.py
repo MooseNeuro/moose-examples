@@ -37,7 +37,7 @@ gsolve = moose.Gsolve('/compt/gsolve')
 stoich = moose.Stoich('/compt/stoich')
 stoich.compartment = compt
 stoich.ksolve = gsolve
-stoich.path = '/compt/##'
+stoich.reacSystemPath = '/compt/##'
 
 print("Reinit")
 moose.reinit()
