@@ -17,9 +17,14 @@ rdes = rd.rdesigneur(
     spineProto = [['makeActiveSpine()', 'spine']],
     chemProto = [['./chem/CaOnly.g', 'chem']],
     spineDistrib = [['spine', '#dend#', '4.0e-6', '-0.1e-6']],
-    chemDistrib = [['chem', 'dend#,spine#,head#', 'install', '1' ]],
+    # dend: [chemCompt, elecPath, 'dend', expr, diffusionLength]
+    # spine, psd: [chemCompt, elecPath, meshType, expr, parent dend chemCompt]
+    chemDistrib = [
+        ['kinetics', 'dend#,spine#,head#', 'dend', '1', 1e-6],
+        ['compartment_1', 'dend#,spine#,head#', 'spine', '1', 'kinetics'],
+    ],
     adaptorList = [
-        [ 'Ca_conc', 'Ca', 'spine/Ca', 'conc', 0.00008, 8 ]
+        [ 'Ca_conc', 'Ca', 'compartment_1/Ca', 'conc', 0.00008, 8 ]
     ],
     stimList = [
         ['head3', '0.5', 'glu', 'periodicsyn', '0 + 40*(t>2 && t<3)'],
@@ -32,16 +37,16 @@ rdes = rd.rdesigneur(
         ['head8', '0.5', 'NMDA', 'periodicsyn', '0 + 40*(t>10 && t<11)'],
         ],
     plotList = [
-        ['head#', '1', 'spine/Ca', 'conc', 'Spine Ca conc'],
-        ['dend#', '1', 'dend/Ca', 'conc', 'Dend Ca conc'],
-        ['head#', '1', 'spine/Ca', 'conc', 'Spine Ca conc', 'wave'],
-        ['dend#', '1', 'dend/Ca', 'conc', 'Dend Ca conc', 'wave'],
+        ['head#', '1', 'compartment_1/Ca', 'conc', 'Spine Ca conc'],
+        ['dend#', '1', 'kinetics/Ca', 'conc', 'Dend Ca conc'],
+        ['head#', '1', 'compartment_1/Ca', 'conc', 'Spine Ca conc', 'wave'],
+        ['dend#', '1', 'kinetics/Ca', 'conc', 'Dend Ca conc', 'wave'],
         ['soma', '1', '.', 'Vm', 'Soma membrane potential'],
     ],
     moogList = [
         ['#', '1', '.', 'Vm','Membrane potential', -65, -57],
-        ['#', '1', 'spine/Ca', 'conc','Ca Conc', 0, 25],
-        ['#', '1', 'dend/Ca', 'conc','Ca Conc', 0, 1],
+        ['#', '1', 'compartment_1/Ca', 'conc','Ca Conc', 0, 25],
+        ['#', '1', 'kinetics/Ca', 'conc','Ca Conc', 0, 1],
     ],
 )
 moose.seed( 1234 )

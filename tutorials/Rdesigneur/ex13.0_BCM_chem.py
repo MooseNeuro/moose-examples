@@ -22,14 +22,15 @@ rdes = rd.rdesigneur(
     # cellProto syntax: ['somaProto', 'name', dia, length]
     cellProto = [['somaProto', 'soma', 2e-6, 10e-6]],
     chemProto = [['./chem/bcm.g', 'chem']],
-    chemDistrib = [['chem', 'soma', 'install', '1' ]],
+    # [chemCompt, elecPath, meshType, expr, diffusionLength]
+    chemDistrib = [['kinetics', 'soma', 'dend', '1', 1e-3 ]],
     plotList = [
-        ['soma', '1', 'dend/Ca', 'conc', 'Dendritic Ca'],
-        ['soma', '1', 'dend/p_AMPAR', 'conc', 'BCM curve: Inserted AMPAR'],
-        ['soma', '1', 'dend/act_CaMKII', 'conc', 'Active CaMKII'],
-        ['soma', '1', 'dend/Ca2_CaN', 'conc', 'Active CaN'],
+        ['soma', '1', 'kinetics/Ca', 'conc', 'Dendritic Ca'],
+        ['soma', '1', 'kinetics/p_AMPAR', 'conc', 'BCM curve: Inserted AMPAR'],
+        ['soma', '1', 'kinetics/act_CaMKII', 'conc', 'Active CaMKII'],
+        ['soma', '1', 'kinetics/Ca2_CaN', 'conc', 'Active CaN'],
     ],
-    stimList = [['soma', '1', 'dend/Ca', 'conc', 't*{}/{}'.format( CaMax, RUNTIME ) ]],
+    stimList = [['soma', '1', 'kinetics/Ca', 'conc', 't*{}/{}'.format( CaMax, RUNTIME ) ]],
     
 )
 
