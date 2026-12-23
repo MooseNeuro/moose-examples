@@ -167,9 +167,9 @@ crossing times as Event data. '''
     # unit attibutes on individual datasets
     nsdf.stringAttr['/data/uniform/PulseGen/outputValue/tunit'] = 's'
     nsdf.stringAttr['/data/uniform/PulseGen/outputValue/unit'] = 'A'
-    #eventDataPath = '/data/event/SpikeGen/spikeOut/{}_{}_{}/unit'.format(int(t_lead.lastSpikeTime), t_lead.getDataIndex(), t_lead.fieldIndex)
+    #eventDataPath = '/data/event/SpikeGen/spikeOut/{}_{}_{}/unit'.format(int(t_lead.lastSpikeTime), t_lead.dataIndex, t_lead.fieldIndex)
     idVal = t_lead.idValue
-    eventDataPath = '/data/event/SpikeGen/spikeOut/{}_{}_{}/unit'.format( idVal, t_lead.getDataIndex(), t_lead.fieldIndex)
+    eventDataPath = '/data/event/SpikeGen/spikeOut/{}_{}_{}/unit'.format( idVal, t_lead.dataIndex, t_lead.fieldIndex)
     nsdf.stringAttr[eventDataPath] = 's'
 
     nsdf.close()

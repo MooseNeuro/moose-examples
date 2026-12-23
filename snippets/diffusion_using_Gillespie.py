@@ -96,7 +96,7 @@ def main( ):
 
     setup_solvers( )
     moose.reinit( )
-    moose.start( 100, 1 )
+    moose.start( 100 )
     # make_plot( tables_ )
     concA = diff_analytical( )
     print( concA )

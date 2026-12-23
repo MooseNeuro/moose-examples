@@ -94,7 +94,7 @@ def test_channel_gates():
 def run(nogui):
     filename = 'NML2_SingleCompHHCell.nml'
     print('Loading: %s'%filename)
-    reader = moose.mooseReadNML2(filename)
+    reader = moose.readNML2(filename)
     msoma = reader.getComp(reader.doc.networks[0].populations[0].id,0,0)
     print(msoma)
     data = moose.Neutral('/data')
