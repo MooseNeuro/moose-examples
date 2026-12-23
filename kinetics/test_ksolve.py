@@ -382,7 +382,7 @@ def makeSolvers( elecDt, method ):
     stoich.compartment = moose.element( '/model/chem/neuroMesh' )
     stoich.ksolve = ksolve
     ksolve.method = method
-    stoich.path = '/model/chem/##'
+    stoich.reacSystemPath = '/model/chem/##'
     moose.useClock( 5, '/model/ksolve', 'init' )
     moose.useClock( 6, '/model/ksolve', 'process' )
     # Here is the elec solver

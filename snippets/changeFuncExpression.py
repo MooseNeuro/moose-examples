@@ -31,8 +31,11 @@ def makeModel():
     d = moose.BufPool( '/model/compartment/d' )
     reac = moose.Reac( '/model/compartment/reac' )
     func = moose.Function( '/model/compartment/d/func' )
-    func.numVars = 2
-    #func.x.num = 2
+    # Setting the expression creates the input variables.
+    if useY:
+        func.expr = "y0 + 10*y1"
+    else:
+        func.expr = "x0 + 10*x1"
 
     # connect them up for reactions
 
@@ -46,10 +49,6 @@ def makeModel():
         moose.connect( c, 'nOut', func.x[1], 'input' )
 
     moose.connect( func, 'valueOut', d, 'setN' )
-    if useY:
-        func.expr = "y0 + 10*y1"
-    else:
-        func.expr = "x0 + 10*x1"
 
     # connect them up to the compartment for volumes
     #for x in ( a, b, c, cplx1, cplx2 ):

@@ -78,7 +78,7 @@ def create_population(container, size, gbarSyn=1e-10):
     dict: dict of model components
     """
     comps = create_active_compartment(f'{container.path}/neuron', number=size)
-    synchan = moose.SynChan(f'{container.path}/synchan', ndata=size)
+    synchan = moose.SynChan(f'{container.path}/synchan', n=size)
     synchan.vec.Gbar = gbarSyn
     synchan.vec.tau1 = 2e-3
     synchan.vec.tau2 = 2e-3
@@ -87,11 +87,11 @@ def create_population(container, size, gbarSyn=1e-10):
     # This was old style, now you can create vector objects directly
     # synhandler = moose.vec('{}/synhandler'.format(path), n=size,
     #                        dtype='SimpleSynHandler')
-    synhandler = moose.SimpleSynHandler(f'{container.path}/synh', ndata=size)
+    synhandler = moose.SimpleSynHandler(f'{container.path}/synh', n=size)
     moose.connect(
         synhandler, 'activationOut', synchan, 'activation', 'OneToOne'
     )
-    spikegen = moose.SpikeGen(f'{container.path}/spikegen', ndata=size)
+    spikegen = moose.SpikeGen(f'{container.path}/spikegen', n=size)
     spikegen.vec.threshold = 0.0
     _ = moose.connect(comps, 'VmOut', spikegen, 'Vm', 'OneToOne')
     return {
@@ -161,18 +161,18 @@ def create_network(size=2):
     pulse.width[0] = 40e-3
     pulse.delay[1] = 1e9
     data = moose.Neutral('/data')
-    vm_a = moose.Table(f'{data.path}/Vm_A', ndata=size)
+    vm_a = moose.Table(f'{data.path}/Vm_A', n=size)
     moose.connect(
         pulse, 'output', pop_a['compartment'], 'injectMsg', 'OneToAll'
     )
     moose.connect(
         vm_a, 'requestOut', pop_a['compartment'], 'getVm', 'OneToOne'
     )
-    vm_b = moose.Table(f'{data.path}/Vm_B', ndata=size)
+    vm_b = moose.Table(f'{data.path}/Vm_B', n=size)
     moose.connect(
         vm_b, 'requestOut', pop_b['compartment'], 'getVm', 'OneToOne'
     )
-    gksyn_b = moose.Table(f'{data.path}/Gk_syn_b', ndata=size)
+    gksyn_b = moose.Table(f'{data.path}/Gk_syn_b', n=size)
     moose.connect(gksyn_b, 'requestOut', pop_b['synchan'], 'getGk', 'OneToOne')
     pulsetable = moose.Table(f'{data.path}/pulse')
     pulsetable.connect('requestOut', pulse, 'getOutputValue')

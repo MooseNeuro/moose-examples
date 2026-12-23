@@ -63,9 +63,8 @@ def run(nogui):
     
     filename = 'passiveCell.nml'
     print('Loading: %s'%filename)
-    reader = moose.mooseReadNML2( filename )
+    reader = moose.readNML2( filename )
     assert reader
-    reader.read(filename)
     
     msoma = reader.getComp(reader.doc.networks[0].populations[0].id,0,0)
     print(msoma)
