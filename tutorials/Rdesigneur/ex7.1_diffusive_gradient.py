@@ -20,7 +20,8 @@ rdes = rd.rdesigneur(
     turnOffElec = True,
     diffusionLength = 1e-6,
     chemProto = [['diffn', 'diffn']],
-    chemDistrib = [['diffn', 'soma', 'install', '1' ]],
+    # [chemCompt, elecPath, meshType, expr, diffusionLength]
+    chemDistrib = [['dend', 'soma', 'dend', '1', 1e-6 ]],
     moogList = [
             ['soma', '1', 'dend/A', 'conc', 'A Conc', 0, 360 ]
     ]

@@ -7,14 +7,15 @@ rdes = rd.rdesigneur(
     #This subdivides the length of the soma into 2 micron voxels
     diffusionLength = 2e-6, 
     chemProto = [['makeChemOscillator()', 'osc']],
-    chemDistrib = [['osc', 'soma', 'install', '1' ]],
-    plotList = [['soma', '1', 'dend/a', 'conc', 'Concentration of a'],
-        ['soma', '1', 'dend/b', 'conc', 'Concentration of b']],
-    moogList = [['soma', '1', 'dend/a', 'conc', 'a Conc', 0, 360 ]]
+    # [chemCompt, elecPath, meshType, expr, diffusionLength]
+    chemDistrib = [['osc', 'soma', 'dend', '1', 2e-6 ]],
+    plotList = [['soma', '1', 'osc/a', 'conc', 'Concentration of a'],
+        ['soma', '1', 'osc/b', 'conc', 'Concentration of b']],
+    moogList = [['soma', '1', 'osc/a', 'conc', 'a Conc', 0, 360 ]]
 )
 
 rdes.buildModel()
-bv = moose.vec( '/model/chem/dend/b' )
+bv = moose.vec( '/model/chem/osc/b' )
 bv[0].concInit *= 2
 bv[-1].concInit *= 2
 moose.reinit()

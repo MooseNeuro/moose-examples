@@ -32,7 +32,13 @@ rdes = rd.rdesigneur(
     ],
     passiveDistrib = [['soma', 'CM', '0.01', 'Em', '-0.06']],
     spineDistrib = [['spine', '#dend#', '50e-6', '1e-6']],
-    chemDistrib = [['chem', '#', 'install', '1' ]],
+    # dend: [chemCompt, elecPath, 'dend', expr, diffusionLength]
+    # spine, psd: [chemCompt, elecPath, meshType, expr, parent dend chemCompt]
+    chemDistrib = [
+        ['kinetics', '#', 'dend', '1', 2e-6],
+        ['compartment_1', '#', 'spine', '1', 'kinetics'],
+        ['compartment_2', '#', 'psd', '1', 'kinetics'],
+    ],
     chanDistrib = [
         ['Na', 'soma', 'Gbar', '300' ],
         ['K_DR', 'soma', 'Gbar', '250' ],
@@ -41,19 +47,19 @@ rdes = rd.rdesigneur(
         ['Ca', 'soma', 'Gbar', '40' ]
     ],
     adaptorList = [
-        [ 'psd/chan_p', 'n', 'glu', 'modulation', 0.1, 1.0 ],
-        [ 'Ca_conc', 'Ca', 'spine/Ca', 'conc', 0.00008, 0.8 ]
+        [ 'compartment_2/chan_p', 'n', 'glu', 'modulation', 0.1, 1.0 ],
+        [ 'Ca_conc', 'Ca', 'compartment_1/Ca', 'conc', 0.00008, 0.8 ]
     ],
     # Syn input basline 1 Hz, and 40Hz burst for 1 sec at t=20. Syn weight
     # is 0.5, specified in 2nd argument as a special case stimLists. 
     stimList = [['head#', '0.5','glu', 'periodicsyn', '1 + 40*(t>10 && t<11)']],
     plotList = [
         ['soma', '1', '.', 'Vm', 'Membrane potential'],
-        ['#', '1', 'spine/Ca', 'conc', 'Ca in Spine'],
-        ['#', '1', 'dend/DEND/Ca', 'conc', 'Ca in Dend'],
-        ['#', '1', 'spine/Ca_CaM', 'conc', 'Ca_CaM'],
-        ['head#', '1', 'psd/chan_p', 'conc', 'Phosph gluR'],
-        ['head#', '1', 'psd/Ca_CaM_CaMKII', 'conc', 'Active CaMKII'],
+        ['#', '1', 'compartment_1/Ca', 'conc', 'Ca in Spine'],
+        ['#', '1', 'kinetics/DEND/Ca', 'conc', 'Ca in Dend'],
+        ['#', '1', 'compartment_1/Ca_CaM', 'conc', 'Ca_CaM'],
+        ['head#', '1', 'compartment_2/chan_p', 'conc', 'Phosph gluR'],
+        ['head#', '1', 'compartment_2/Ca_CaM_CaMKII', 'conc', 'Active CaMKII'],
     ]
 )
 moose.seed(123)

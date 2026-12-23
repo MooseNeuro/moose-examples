@@ -54,13 +54,14 @@ rdes = rd.rdesigneur(
         diffusionLength = 2e-6,
         cellProto = [['somaProto', 'soma', 5e-6, 50e-6]],
         chemProto = [['chem', 'chem']],
-        chemDistrib = [['chem', 'soma', 'install', '1' ]],
-        plotList = [['soma', '1', 'dend/A', 'conc', 'A conc', 'wave'],
-            ['soma', '1', 'dend/C', 'conc', 'C conc', 'wave']],
+        # [chemCompt, elecPath, meshType, expr, diffusionLength]
+        chemDistrib = [['kinetics', 'soma', 'dend', '1', 2e-6 ]],
+        plotList = [['soma', '1', 'kinetics/A', 'conc', 'A conc', 'wave'],
+            ['soma', '1', 'kinetics/C', 'conc', 'C conc', 'wave']],
 )
 rdes.buildModel()
 
-C = moose.element( '/model/chem/dend/C' )
+C = moose.element( '/model/chem/kinetics/C' )
 C.vec.concInit = [ 1+np.sin(x/5.0) for x in range( len(C.vec) ) ]
 moose.reinit()
 moose.start(10)

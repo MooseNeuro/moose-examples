@@ -32,7 +32,13 @@ rdes = rd.rdesigneur(
     ],
     passiveDistrib = [['soma', 'CM', '0.01', 'Em', '-0.06']],
     spineDistrib = [['spine', '#dend#', '50e-6', '1e-6']],
-    chemDistrib = [['chem', '#', 'install', '1' ]],
+    # dend: [chemCompt, elecPath, 'dend', expr, diffusionLength]
+    # spine, psd: [chemCompt, elecPath, meshType, expr, parent dend chemCompt]
+    chemDistrib = [
+        ['kinetics', '#', 'dend', '1', 2e-6],
+        ['compartment_1', '#', 'spine', '1', 'kinetics'],
+        ['compartment_2', '#', 'psd', '1', 'kinetics'],
+    ],
     chanDistrib = [
         ['Na', 'soma', 'Gbar', '300' ],
         ['K_DR', 'soma', 'Gbar', '250' ],
@@ -43,17 +49,17 @@ rdes = rd.rdesigneur(
     adaptorList = [
         # This scales the psdArea of the spine by # of chan_p. Note that 
         # the cross-section area of the spine head is identical to psdArea.
-        [ 'psd/chan_p', 'n', 'spine', 'psdArea', 0.1e-12, 0.005e-12 ],
-        [ 'Ca_conc', 'Ca', 'spine/Ca', 'conc', 0.00008, 0.8 ]
+        [ 'compartment_2/chan_p', 'n', 'spine', 'psdArea', 0.1e-12, 0.005e-12 ],
+        [ 'Ca_conc', 'Ca', 'compartment_1/Ca', 'conc', 0.00008, 0.8 ]
     ],
     # Syn input basline 1 Hz, and 40Hz burst for 1 sec at t=20. Syn wt=10
     stimList = [['head#', '10','glu', 'periodicsyn', '1 + 40*(t>10 && t<11)']],
     plotList = [
         ['soma', '1', '.', 'Vm', 'Membrane potential'],
-        ['#', '1', 'spine/Ca', 'conc', 'Ca in Spine'],
-        ['#', '1', 'dend/DEND/Ca', 'conc', 'Ca in Dend'],
-        ['head#', '1', 'psd/chan_p', 'n', 'Amount of Phospho-chan'],
-        ['head#', '1', 'spine/CaMKII', 'conc', 'Conc of CaMKII in spine'],
+        ['#', '1', 'compartment_1/Ca', 'conc', 'Ca in Spine'],
+        ['#', '1', 'kinetics/DEND/Ca', 'conc', 'Ca in Dend'],
+        ['head#', '1', 'compartment_2/chan_p', 'n', 'Amount of Phospho-chan'],
+        ['head#', '1', 'compartment_1/CaMKII', 'conc', 'Conc of CaMKII in spine'],
         ['head#', '1', '.', 'Cm', 'Capacitance of spine head'],
         ['head#', '1', '.', 'Rm', 'Membrane res of spine head'],
         ['head#', '1', '.', 'Ra', 'Axial res of spine head'],

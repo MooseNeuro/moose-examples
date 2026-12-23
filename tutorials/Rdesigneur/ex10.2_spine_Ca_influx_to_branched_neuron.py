@@ -4,7 +4,7 @@ import rdesigneur as rd
 
 moogList = []
 ### Remove comment from line below if you want to display the 3-d cell view.
-moogList = [['#', '1', '.', 'Vm', 'Membrane potential', -65, -55], ['dend#,branch#', '1', 'dend/Ca', 'conc', 'Dend conc', 0, 4]]
+moogList = [['#', '1', '.', 'Vm', 'Membrane potential', -65, -55], ['dend#,branch#', '1', 'kinetics/Ca', 'conc', 'Dend conc', 0, 4]]
 rdes = rd.rdesigneur(
     turnOffElec = False,
     chemDt = 0.002,
@@ -19,9 +19,14 @@ rdes = rd.rdesigneur(
     spineProto = [['makeActiveSpine()', 'spine']],
     chemProto = [['./chem/CaOnly.g', 'chem']],
     spineDistrib = [['spine', '#dend#,#branch#', '4.0e-6', '-0.1e-6']],
-    chemDistrib = [['chem', 'dend#,branch#,spine#,head#', 'install', '1' ]],
+    # dend: [chemCompt, elecPath, 'dend', expr, diffusionLength]
+    # spine, psd: [chemCompt, elecPath, meshType, expr, parent dend chemCompt]
+    chemDistrib = [
+        ['kinetics', 'dend#,branch#,spine#,head#', 'dend', '1', 1e-6],
+        ['compartment_1', 'dend#,branch#,spine#,head#', 'spine', '1', 'kinetics'],
+    ],
     adaptorList = [
-        [ 'Ca_conc', 'Ca', 'spine/Ca', 'conc', 0.00008, 8 ]
+        [ 'Ca_conc', 'Ca', 'compartment_1/Ca', 'conc', 0.00008, 8 ]
     ],
     stimList = [
         ['head3', '0.5', 'glu', 'periodicsyn', '0 + 40*(t>2 && t<3)'],
@@ -38,10 +43,10 @@ rdes = rd.rdesigneur(
         ['head24', '0.5', 'NMDA', 'periodicsyn', '0 + 40*(t>16 && t<17)'],
         ],
     plotList = [
-        ['head#', '1', 'spine/Ca', 'conc', 'Spine Ca conc'],
-        ['dend#,branch#', '1', 'dend/Ca', 'conc', 'Dend Ca conc'],
-        ['head#', '1', 'spine/Ca', 'conc', 'Spine Ca conc', 'wave'],
-        ['dend#,branch#', '1', 'dend/Ca', 'conc', 'Dend Ca conc', 'wave'],
+        ['head#', '1', 'compartment_1/Ca', 'conc', 'Spine Ca conc'],
+        ['dend#,branch#', '1', 'kinetics/Ca', 'conc', 'Dend Ca conc'],
+        ['head#', '1', 'compartment_1/Ca', 'conc', 'Spine Ca conc', 'wave'],
+        ['dend#,branch#', '1', 'kinetics/Ca', 'conc', 'Dend Ca conc', 'wave'],
         ['soma,#dend#,branch#', '1', '.', 'Vm', 'Memb potl'],
         ['soma', '1', '.', 'Vm', 'Memb potl'],
     ],

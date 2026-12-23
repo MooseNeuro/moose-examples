@@ -29,7 +29,8 @@ rdes = rd.rdesigneur(
     ],
     # Some changes to the default passive properties of the cell.
     passiveDistrib = [['soma', 'CM', '0.03', 'Em', '-0.060']],
-    chemDistrib = [['chem', 'soma', 'install', '1' ]],
+    # [chemCompt, elecPath, meshType, expr, diffusionLength]
+    chemDistrib = [['kinetics', 'soma', 'dend', '1', 2e-6 ]],
     chanDistrib = [
         ['Na', 'soma', 'Gbar', '230' ],
         ['K_DR', 'soma', 'Gbar', '250' ],
@@ -38,8 +39,8 @@ rdes = rd.rdesigneur(
         ['Ca', 'soma', 'Gbar', '40' ]
     ],
     adaptorList = [
-        [ 'dend/chan', 'conc', 'K_A', 'modulation', 0.0, 70 ],
-        [ 'Ca_conc', 'Ca', 'dend/Ca', 'conc', 0.00008, 2 ]
+        [ 'kinetics/chan', 'conc', 'K_A', 'modulation', 0.0, 70 ],
+        [ 'Ca_conc', 'Ca', 'kinetics/Ca', 'conc', 0.00008, 2 ]
     ],
     # Give a + pulse from 5 to 7s, and a - pulse from 20 to 21.
     stimList = [['soma', '1', '.', 'inject', '((t>5 && t<7) - (t>20 && t<21)) * 1.0e-12' ]],
@@ -47,8 +48,8 @@ rdes = rd.rdesigneur(
         ['soma', '1', '.', 'Vm', 'Membrane potential'],
         ['soma', '1', '.', 'inject', 'current inj'],
         ['soma', '1', 'K_A', 'Ik', 'K_A current'],
-        ['soma', '1', 'dend/chan', 'conc', 'Unphosph K_A conc'],
-        ['soma', '1', 'dend/Ca', 'conc', 'Chem Ca'],
+        ['soma', '1', 'kinetics/chan', 'conc', 'Unphosph K_A conc'],
+        ['soma', '1', 'kinetics/Ca', 'conc', 'Chem Ca'],
     ],
 )
 

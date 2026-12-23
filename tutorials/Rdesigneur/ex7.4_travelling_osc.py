@@ -12,17 +12,18 @@ rdes = rd.rdesigneur(
     turnOffElec = True,
     diffusionLength = 2e-6, 
     chemProto = [['makeChemOscillator()', 'osc']],
-    chemDistrib = [['osc', 'soma', 'install', '1' ]],
+    # [chemCompt, elecPath, meshType, expr, diffusionLength]
+    chemDistrib = [['osc', 'soma', 'dend', '1', 2e-6 ]],
     plotList = [
-        ['soma', '1', 'dend/a', 'conc', 'Concentration of a'],
-        ['soma', '1', 'dend/b', 'conc', 'Concentration of b'],
-        ['soma', '1', 'dend/a', 'conc', 'Concentration of a', 'wave'],
+        ['soma', '1', 'osc/a', 'conc', 'Concentration of a'],
+        ['soma', '1', 'osc/b', 'conc', 'Concentration of b'],
+        ['soma', '1', 'osc/a', 'conc', 'Concentration of a', 'wave'],
     ],
-    moogList = [['soma', '1', 'dend/a', 'conc', 'a Conc', 0, 360 ]]
+    moogList = [['soma', '1', 'osc/a', 'conc', 'a Conc', 0, 360 ]]
 )
-a = moose.element( '/library/osc/kinetics/a' )
-b = moose.element( '/library/osc/kinetics/b' )
-s = moose.element( '/library/osc/kinetics/s' )
+a = moose.element( '/library/osc/osc/a' )
+b = moose.element( '/library/osc/osc/b' )
+s = moose.element( '/library/osc/osc/s' )
 a.diffConst = 0
 b.diffConst = 0
 a.motorConst = 1e-6

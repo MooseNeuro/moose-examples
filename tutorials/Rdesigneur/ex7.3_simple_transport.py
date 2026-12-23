@@ -22,7 +22,8 @@ rdes = rd.rdesigneur(
     diffusionLength = 0.5e-6, 
     cellProto = [['somaProto', 'soma', 2e-6, 50e-6]],
     chemProto = [['transp', 'transp']],
-    chemDistrib = [['transp', 'soma', 'install', '1' ]],
+    # [chemCompt, elecPath, meshType, expr, diffusionLength]
+    chemDistrib = [['dend', 'soma', 'dend', '1', 0.5e-6 ]],
     plotList = [
         ['soma', '1', 'dend/A', 'conc', 'Concentration of A'],
         ['soma', '1', 'dend/A', 'conc', 'Concentration of A', 'wave'],
